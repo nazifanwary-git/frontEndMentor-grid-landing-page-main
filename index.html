@@ -29,11 +29,19 @@
         <button class="menu-button">
           <img src="./assets/images/icon-menu.svg" alt="menu">
         </button>
-        <button class="close-button">
+        <button class="close-button" hidden>
           <img src="./assets/images/icon-close.svg" alt="close">
         </button>
       </div>
     </nav>
+
+    <ul class="menu-container">
+      <li class="menu"><a href="#">about</a></li>
+      <li class="menu"><a href="#">our work</a></li>
+      <li class="menu"><a href="#">partners</a></li>
+      <li class="menu"><a href="#">annual report</a></li>
+      <li class="menu"><a href="#">donate</a></li>
+    </ul>
   </header>
 
   <main>
@@ -90,9 +98,13 @@
   </main>
 
   <footer>
-    <p class="copyright">&copy; 2026 Bridge Collective</p>
+    <p>&copy; 2026 Bridge Collective</p>
     <p>Registered charity 12345678</p>
   </footer>
+
+  <div class="overlay" hidden></div>
+
+  <script src="app.js"></script>
 </body>
 
 </html>

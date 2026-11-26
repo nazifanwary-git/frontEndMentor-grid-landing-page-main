@@ -17,6 +17,8 @@ body {
     --overlay-shadow: rgba(0, 0, 0, 0.25);
 
     --separator-border: 1px solid rgba(255, 255, 255, 0.35);
+    position: relative;
+    overflow: hidden;
 }
 
 /* ******* header ******* */
@@ -26,6 +28,7 @@ body {
     background-color: var(--bg-blue);
     border-bottom: var(--separator-border);
     position: relative;
+    z-index: 1;
 }
 
 .nav-center {
@@ -62,9 +65,38 @@ body {
     border: none;
     background-color: transparent;
     cursor: pointer;
-    display: none;
 }
 
+.show-button {
+    display: block;
+}
+
+.menu-container {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    list-style: none;
+    text-transform: capitalize;
+    background-color: var(--bg-blue);
+    width: 100vw;
+    height: 363px;
+    border-bottom: var(--separator-border);
+    position: absolute;
+    z-index: -1;
+}
+
+.menu a {
+    text-decoration: none;
+    font-size: 2rem;
+    color: var(--light-grey);
+    font-weight: 500;
+}
+
+.show-container {
+    display: flex;
+}
 
 /* main */
 
@@ -72,6 +104,7 @@ main {
     width: 100vw;
     display: flex;
     flex-direction: column;
+    position: relative;
 }
 
 .hero-container {
@@ -143,10 +176,31 @@ footer {
     font-size: 0.9rem;
 }
 
+.overlay {
+    width: 100vw;
+    height: 100%;
+    background-color: var(--overlay-shadow);
+    position: absolute;
+    top: 0;
+}
+
 @media screen and (min-width: 1440px) {
 
     .nav-center {
         width: 90%;
+    }
+
+    .menu-container {
+        width: 25vw;
+        height: 100vh;
+        right: 0;
+        justify-content: start;
+        padding: 40px 60px;
+        align-items: end;
+    }
+
+    .menu:hover {
+        border-bottom: 2px inset var(--light-grey)
     }
 
     main {
